@@ -3,7 +3,7 @@ import { Post } from "../models/post.model.js";
 import { User } from "../models/user.model.js";
 
 
-export const uploadPost = async (req , res ) => {
+export const uploadPost = async (req, res) => {
     try {
         /**
          * post ko upload karne ka controller likhenge
@@ -18,23 +18,23 @@ export const uploadPost = async (req , res ) => {
          */
 
         // step 1 get the data from body
-        const {caption , mediaType} = req.body;
+        const { caption, mediaType } = req.body;
 
-        if(!caption || !mediaType){
-            return res.status(400).json({message: "All fields are required"})
+        if (!caption || !mediaType) {
+            return res.status(400).json({ message: "All fields are required" })
         }
 
         // step 2 media upload karke url ko (cloudinary)
-        let media; 
-        if(req.file){
+        let media;
+        if (req.file) {
             media = await uploadOnCloudinary(req.file.path);
-        }else{
-            return res.status(400).json({message: "Error occur in uploading media to cloudinaryˀ"})
+        } else {
+            return res.status(400).json({ message: "Error occur in uploading media to cloudinaryˀ" })
         }
 
         // step 3 creating post collection
         const post = await Post.create({
-            caption , mediaType , media , author: req.userId
+            caption, mediaType, media, author: req.userId
         })
 
         // step 4 finding the user 
@@ -49,7 +49,7 @@ export const uploadPost = async (req , res ) => {
         return res.status(201).json(populatedPost);
     } catch (error) {
         console.log(`error in upload post controller ${error.message}`)
-        return res.status(500).json({message: `Internal server error`})
+        return res.status(500).json({ message: `Internal server error` })
     }
 }
 
@@ -59,16 +59,16 @@ export const getAllPost = async (req, res) => {
          * get all post of user 
          * 
          */
-        const posts = await Post.find({}).populate("author", "name username profileImage").sort({createdAt:-1})
+        const posts = await Post.find({}).populate("author", "name username profileImage").populate("comment.author", "name username profileImage").sort({ createdAt: -1 })
 
         return res.status(200).json(posts)
     } catch (error) {
-         console.log(`error in getAll post controller ${error.message}`)
-        return res.status(500).json({message: `Internal server error`})
+        console.log(`error in getAll post controller ${error.message}`)
+        return res.status(500).json({ message: `Internal server error` })
     }
 }
 
-export const likes = async (req , res ) => {
+export const likes = async (req, res) => {
     try {
         /**
          * so likes controller ke steps
@@ -86,30 +86,30 @@ export const likes = async (req , res ) => {
 
         // step 2: find post 
         const post = await Post.findById(postId);
-       
-        if(!post){
-            return res.status(400).json({message:`post not found `})
+
+        if (!post) {
+            return res.status(400).json({ message: `post not found ` })
         }
 
         // step 3 : check user already like the post or not
-        const likeAlready =  post.likes.some((id) => id.toString() === req.userId.toString() )
+        const likeAlready = post.likes.some((id) => id.toString() === req.userId.toString())
 
-        if(likeAlready){
+        if (likeAlready) {
             // unlike karunga
             post.likes = post.likes.filter((id) => id.toString() !== req.userId.toString())
         }
-        else{
+        else {
             post.likes.push(req.userId)
         }
 
         await post.save();
 
-        await post.populate("author","name username profileImage")
-       return res.status(201).json(post);
-        
+        await post.populate("author", "name username profileImage")
+        return res.status(201).json(post);
+
     } catch (error) {
         console.log(`error in likes post controller ${error.message}`)
-        return res.status(500).json({message: `Internal server error`})
+        return res.status(500).json({ message: `Internal server error` })
     }
 }
 
@@ -118,17 +118,17 @@ export const comments = async (req, res) => {
         /**
          * yah comments ka controller hoga ek author and message
          */
-        const {message} = req.body;
+        const { message } = req.body;
         const postId = req.params.postId;
 
-        if(!message){
-            return res.status(400).json({message: "comment message is required"})
+        if (!message) {
+            return res.status(400).json({ message: "comment message is required" })
         }
 
 
         const post = await Post.findById(postId);
-       
-       
+
+
         post.comment.push({
             author: req.userId,
             message: message
@@ -138,16 +138,21 @@ export const comments = async (req, res) => {
         await post.save();
 
 
-        post.populate("author","name username profileImage");
-        post.populate("comment.author")
+        await post.populate("author", "name username profileImage");
+        await post.populate("comment.author", "name username profileImage")
 
+        console.log(
+            "COMMENT AUTHOR:",
+            post.comment[post.comment.length - 1].author
+        );
+        return res.status(200).json(post);
     } catch (error) {
         console.log(`error in likes post controller ${error.message}`)
-        return res.status(500).json({message: `Internal server error`})
+        return res.status(500).json({ message: `Internal server error` })
     }
 }
 
-export const saved = async (req , res ) => {
+export const saved = async (req, res) => {
     try {
         /**
          * post saved ka controller likhna hai
@@ -163,35 +168,35 @@ export const saved = async (req , res ) => {
 
 
 
-    // step 1: get post id
+        // step 1: get post id
         const postId = req.params.postId;
 
         // step 2: find post 
         const post = await Post.findById(postId);
         const user = await User.findById(req.userId)
-       
-        if(!post){
-            return res.status(400).json({message:`post not found `})
+
+        if (!post) {
+            return res.status(400).json({ message: `post not found ` })
         }
 
         // step 3 : check user already like the post or not
-        const alreadySaved =  user.saved.some((id) => id.toString() === req.postId.toString() )
+        const alreadySaved = user.saved.some((id) => id.toString() === req.postId.toString())
 
-        if(alreadySaved){
+        if (alreadySaved) {
             // unlike karunga
             user.saved = user.saved.filter((id) => id.toString() !== req.postId.toString())
         }
-        else{
+        else {
             user.saved.push(req.postId)
         }
 
         await user.save();
 
         await user.populate("saved")
-       return res.status(201).json(user);
+        return res.status(201).json(user);
 
     } catch (error) {
         console.log(`error in saved post controller ${error.message}`)
-        return res.status(500).json({message: `Internal server error`})
+        return res.status(500).json({ message: `Internal server error` })
     }
 }

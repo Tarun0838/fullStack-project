@@ -1,6 +1,6 @@
 import axios from 'axios';
 import React, { useEffect } from 'react'
-import { useDispatch } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
 import { serverUrl } from '../App';
 import { setPostData } from '../redux/postSlice';
 
@@ -8,6 +8,7 @@ const GetAllPost = () => {
 
     // dispatch leke ayenge
     const dispatch = useDispatch();
+    const {userData} = useSelector(state => state.user);
 
     useEffect(() => {
       // yah api call hogi
@@ -23,7 +24,7 @@ const GetAllPost = () => {
 
 
       fetchAllPost();
-    }, [dispatch])
+    }, [dispatch, userData])
     
 }
 

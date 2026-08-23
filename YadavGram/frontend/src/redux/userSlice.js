@@ -7,8 +7,7 @@ const userSlice = createSlice({
         userData : null,
         suggestedUser : null,
         profileData: null,
-        followCount: 0,
-        followingCount: 0
+        following: [],
     },
 
     reducers: {
@@ -26,16 +25,23 @@ const userSlice = createSlice({
         setProfileData : (state, action) => {
             state.profileData = action.payload;
         },
-
-        setFollowCount: (state , action ) => {
-            state.followCount = action.payload
+        setFollowing : (state , action) => {
+            state.following = action.payload
         },
-        setFollowingCount: (state , action ) => {
-            state.followingCount = action.payload
+
+        toggleFollowing : (state , action) => {
+            const targetUserId = action.payload;
+            const isFollowing = state.following.includes(targetUserId);
+            if(isFollowing){
+                state.following = state.following.filter((id)=> id !== targetUserId)
+            }
+            else{
+                state.following.push(targetUserId);
+            }
         },
     }
 })
 
 
-export const {setUserData, setSuggestedUser, setProfileData} = userSlice.actions
+export const {setUserData, setSuggestedUser, setProfileData , setFollowing , toggleFollowing} = userSlice.actions
 export default userSlice.reducer;

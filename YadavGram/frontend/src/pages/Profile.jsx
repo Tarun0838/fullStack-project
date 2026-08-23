@@ -10,6 +10,7 @@ import toast from 'react-hot-toast'
 import dp from '../assets/dp.jpg'
 import Button from '../components/Button.jsx'
 import Nav from '../components/Nav.jsx'
+import FollowBtn from '../components/FollowBtn.jsx'
 
 const Profile = () => {
   const { username } = useParams();
@@ -29,6 +30,7 @@ const Profile = () => {
 
     } catch (error) {
       console.error("error ", error.message);
+      console.log("PROFILE ERROR:", error.response?.data);
     }
   }
 
@@ -132,7 +134,7 @@ const Profile = () => {
         {profileData?._id != userData?._id &&
 
           <>
-            <Button btnName={"Follow"} />
+           <FollowBtn targetUserId={profileData?._id} tailwind={'min-w-20 cursor-pointer rounded-full px-14 py-3 bg-gray-100 text-slate-900 text-2xl font-semibold'} />
             <Button btnName={"Message"} />
           </>
 

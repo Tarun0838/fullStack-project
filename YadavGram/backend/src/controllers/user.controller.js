@@ -8,14 +8,14 @@ export const currentUser = async (req, res) => {
         // loggedIn usr ki user id lo
         const userId = req.userId;
         // ab user find karo
-        const loggedInUser = await User.findById(userId).populate("posts");
+        const loggedInUser = await User.findById(userId).populate("posts").populate("following");
         if (!loggedInUser) {
             return res.status(400).json({ message: "user Not Found" });
 
         }
         // send response
 
-        res.status(200).json({ success: true, loggedInUser, message: "current user found successfully" })
+        res.status(200).json({ success: true, loggedInUser, following: loggedInUser.following, message: "current user found successfully" })
     } catch (error) {
         console.error("error ", error.message);
         return res.status(500).json({ message: "Internal server error in currentUser " });
@@ -104,7 +104,7 @@ export const getProfile = async (req, res) => {
 
         }
 
-        const user = await User.findOne({username}).select("-password");
+        const user = await User.findOne({username}).select("-password").populate("posts");
         
         if(!user){
             return res.status(400).json({message: "user not found!"})
@@ -114,5 +114,78 @@ export const getProfile = async (req, res) => {
 
     } catch (error) {
         return res.status(500).json(`Internal server error ${error.message}`)
+    }
+}
+
+export const follow = async (req, res) => {
+    try {
+        /**
+         * steps to follow 
+         * step1 : get currentuserId and targetUserId
+         * step2 : validate both id
+         * step3 : check currentuserid != targetUserId
+         * step4 : find currentUser and targetUser
+         * step5 : check currentUser follow to targetUser or not
+         *          if Yes => unfollow 
+         *          if No => follow
+         * step 6: save both user
+         * sttep 7: return response
+         */
+
+
+        // step 1: getting current user id and targetuser id
+        const currentUserId= req.userId;
+        const {targetUserId} = req.params;
+
+        // step 2 validate both id
+        if(!currentUserId || !targetUserId){
+            return res.status(400).json({message: "CurrentUser and TargerUser is required"})
+        }
+
+        // step 3 check currentUser must not be equal to targetuser
+        if(currentUserId === targetUserId){
+            return res.status(400).json({message: " you can't follow yourself"})
+        }
+
+        // step 4 find current user and target user
+        const currentUser = await User.findById(currentUserId);
+        const targetUser = await User.findById(targetUserId);
+
+        // step 5 validate both user
+        if(!currentUser || !targetUser){
+            return res.status(400).json({message: "Current user and target user is required"})
+        }
+        const isFollowing = currentUser.following.includes(targetUserId);
+
+        if(isFollowing){
+            currentUser.following = currentUser.following.filter((id)=> id.toString() !== targetUserId.toString());
+
+            targetUser.followers = targetUser.followers.filter((id) => id.toString() !== currentUserId.toString());
+
+            await currentUser.save();
+            await targetUser.save();
+
+            return res.status(200).json({
+                following: false,
+                message: "Unfollow successfully"
+            })
+        }
+        else{
+            currentUser.following.push(targetUserId);
+            targetUser.followers.push(currentUserId);
+
+           await currentUser.save();
+            await targetUser.save();
+
+            return res.status(200).json({
+                following: true,
+                message: "follow successfully"
+            })
+
+
+        }
+
+    } catch (error) {
+         return res.status(500).json(`Internal server error in follow Controller ${error.message}`)
     }
 }

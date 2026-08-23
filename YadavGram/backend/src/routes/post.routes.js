@@ -9,6 +9,6 @@ postRouter.post('/upload',authMiddleware, upload.single("media") , uploadPost)
 postRouter.get('/getAll',authMiddleware , getAllPost)
 postRouter.post('/likes/:postId',authMiddleware , likes)
 postRouter.get('/saved/:postId',authMiddleware , saved)
-postRouter.post('/comment',authMiddleware , comments)
+postRouter.post('/comment/:postId',authMiddleware , comments)
 
 export default postRouter;

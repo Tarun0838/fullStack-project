@@ -2,6 +2,7 @@ import React from 'react'
 import { useSelector } from 'react-redux'
 import dp from '../assets/dp.jpg'
 import { useNavigate } from 'react-router-dom'
+import FollowBtn from './FollowBtn'
 
 const OtherUser = ({user}) => {
     const navigate = useNavigate();
@@ -39,13 +40,7 @@ const OtherUser = ({user}) => {
             </div>
 
             {/* follow button */}
-            <div>
-                <button
-                    className='cursor-pointer bg-indigo-700 py-1 px-3 rounded-2xl'
-                   
-                >follow
-                </button>
-            </div>
+           <FollowBtn targetUserId={user._id} tailwind={'cursor-pointer bg-indigo-700 py-1 px-3 rounded-2xl'} /> 
 
 
         </div>
