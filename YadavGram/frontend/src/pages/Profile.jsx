@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useState } from 'react'
 import axios from 'axios'
 import { serverUrl } from '../App.jsx'
 import { useNavigate, useParams } from 'react-router-dom'
@@ -11,6 +11,7 @@ import dp from '../assets/dp.jpg'
 import Button from '../components/Button.jsx'
 import Nav from '../components/Nav.jsx'
 import FollowBtn from '../components/FollowBtn.jsx'
+import Post from '../components/Post.jsx'
 
 const Profile = () => {
   const { username } = useParams();
@@ -18,7 +19,14 @@ const Profile = () => {
 
   const dispatch = useDispatch();
   const { profileData, userData } = useSelector(state => state.user)
+  const { postData } = useSelector(state => state.post);
+
+  const [uploadType, setUploadType] = useState("post")
   // console.log("profile data", profileData)
+
+  // console.log("profileData : ", profileData)
+  // console.log("userData : ", userData)
+  console.log("postData : ", postData)
   const handleProfile = async () => {
     try {
       // getProfile api ko call karenge
@@ -127,14 +135,14 @@ const Profile = () => {
         className='w-full h-20 flex  items-center justify-center gap-8 mt-6 '
       >
         {profileData?._id === userData?._id &&
-         <Button btnName={"Edit Profile"} btnRoute={"editprofile"} />}
+          <Button btnName={"Edit Profile"} btnRoute={"editprofile"} />}
 
         {/* follow and message btn for non login user  */}
 
         {profileData?._id != userData?._id &&
 
           <>
-           <FollowBtn targetUserId={profileData?._id} tailwind={'min-w-20 cursor-pointer rounded-full px-14 py-3 bg-gray-100 text-slate-900 text-2xl font-semibold'} />
+            <FollowBtn targetUserId={profileData?._id} tailwind={'min-w-20 cursor-pointer rounded-full px-14 py-3 bg-gray-100 text-slate-900 text-2xl font-semibold'} />
             <Button btnName={"Message"} />
           </>
 
@@ -147,8 +155,80 @@ const Profile = () => {
       {/* post section  */}
 
       <div className='w-full min-h-screen  flex items-center justify-center '>
-        <div className='w-full min-h-screen max-w-255 bg-gray-100 mt-4 rounded-t-4xl  gap-8 flex items-center flex-col relative'>
+        <div className='w-full min-h-screen max-w-255 bg-linear-to-b from-gray-400 to-gray-900 mt-4 rounded-t-4xl  gap-8 flex items-center flex-col relative'>
+          {/* header div   */}
+
+          <div className='w-full md:w-[90%] mt-4 max-w-150 h-20 rounded-full bg-gray-300 flex items-center  justify-around gap-10 text-xl md:text-2xl font-semibold'>
+            <div
+              className={`w-[25%] h-[70%] flex items-center justify-center cursor-pointer ${uploadType === "post" ? "active-tab" : ""} `}
+              onClick={() => setUploadType("post")}
+            >Post</div>
+
+            <div
+              className={`w-[25%] h-[70%] flex items-center justify-center cursor-pointer  ${uploadType === "Reel" ? "active-tab" : ""} `}
+              onClick={() => setUploadType("Reel")}
+            >Reel</div>
+
+
+            <div
+              className={`w-[25%] h-[70%] flex items-center justify-center cursor-pointer ${uploadType === "saved" ? "active-tab" : ""} `}
+              onClick={() => setUploadType("saved")}
+            >Saved</div>
+          </div>
+
+
           <Nav />
+          {/* post  */}
+
+          {
+            uploadType === "post"  && 
+            <div className="grid grid-cols-3 gap-2 mt-2 p-2">
+              {
+                postData
+                  .filter(post => post.author?._id === profileData?._id &&  post?.mediaType === "image")
+                  .map((post) => (
+                    <div
+                      key={post._id}
+                      className="aspect-square overflow-hidden cursor-pointer"
+                    >
+                      <img
+                        src={post?.media}
+                        alt="post"
+                        className="w-full h-full object-cover rounded-2xl"
+                      />
+                    </div>
+                  ))
+              }
+            </div>
+          }
+
+
+          {/* Reel  */}
+
+          {
+            uploadType === "Reel"  &&
+            <div className="grid grid-cols-3 gap-2 mt-2 p-2">
+              {
+                postData
+                  .filter(post => post.author?._id === profileData?._id && post?.mediaType === "video")
+                  .map((post) => (
+                    <div className='w-[90%] aspect-square  overflow-hidden rounded-3xl bg-slate-800 flex items-center justify-center'>
+                      <video
+                        className='w-full h-full object-contain'
+                        src={post?.media}
+                        controls
+                      />
+                    </div>
+                  ))
+              }
+            </div>
+
+
+
+
+
+
+          }
         </div>
       </div>
 
