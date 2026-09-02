@@ -33,7 +33,7 @@ const Nav = ({profileImage}) => {
             </div>
 
             {/* reel icon  */}
-            <div>
+            <div onClick={() => {navigate('/reel')}}>
                 <Play className='w-8 h-6 text-gray-100 cursor-pointer' />
             </div>
             

@@ -15,7 +15,7 @@ const GetAllPost = () => {
       const fetchAllPost = async () => {
         try {
             const result = await axios.get(`${serverUrl}/api/post/getAll`, {withCredentials: true})
-            console.log(result.data);
+            // console.log(result.data);
             dispatch(setPostData(result.data))
         } catch (error) {
             console.log("Error getting all post data", error)

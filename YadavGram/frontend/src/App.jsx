@@ -12,6 +12,8 @@ import Profile from './pages/Profile'
 import EditProfile from './pages/EditProfile'
 import Upload from './pages/Upload'
 import GetAllPost from './hooks/GetAllPost'
+import Reel from './components/Reel'
+import GetAllReel from './hooks/GetAllReel'
 export const serverUrl = 'http://localhost:8000'
 const App = () => {
 
@@ -19,6 +21,7 @@ const App = () => {
   GetCurrentUser();
   getSuggestedUser();
   GetAllPost();
+  GetAllReel();
   const {userData} = useSelector(state => state.user)
 
 
@@ -32,6 +35,7 @@ const App = () => {
       <Route path={`/profile/:username`} element={userData ? <Profile /> : <Navigate to={'/login'} /> } />
       <Route path={'/editprofile'} element={userData? <EditProfile /> : <Navigate to={'/login'} /> } /> 
       <Route path={'/upload'} element={userData? <Upload /> : <Navigate to={'/login'} /> } /> 
+      <Route path={'/reel'} element={userData? <Reel /> : <Navigate to={'/login'} /> } /> 
 
 
 
