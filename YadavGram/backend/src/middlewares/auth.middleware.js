@@ -5,7 +5,7 @@ const authMiddleware = async (req , res , next) => {
         // token access karo
         // console.log(req.cookies)
         // console.log(req.cookies.jwtToken)
-        const token = await req.cookies.jwtToken;
+        const token =  req.cookies.jwtToken;
 
         if(!token){
             return res.status(400).json({message: "Token Not Found!"})
