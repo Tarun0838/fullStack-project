@@ -46,8 +46,8 @@ export const signup = async (req , res ) => {
         res.cookie('jwtToken', token , {
             maxAge: 1000*60*60*24*7,
             httpOnly: true,
-            secure: false,
-            sameSite: "Strict"
+            secure: true,
+            sameSite: "none"
         })
         
         // send res 
@@ -97,8 +97,8 @@ export const login = async (req , res) => {
          res.cookie('jwtToken', token , {
             maxAge: 1000*60*60*24*7,
             httpOnly: true,
-            secure: false,
-            sameSite: "Strict"
+            secure: true,
+            sameSite: "none"
         })
 
 
