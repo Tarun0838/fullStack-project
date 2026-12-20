@@ -14,7 +14,7 @@ import Upload from './pages/Upload'
 import GetAllPost from './hooks/GetAllPost'
 import Reel from './pages/Reel'
 import GetAllReel from './hooks/GetAllReel'
-export const serverUrl = " "
+export const serverUrl = ""
 const App = () => {
 
   // these are the custom hooks 
