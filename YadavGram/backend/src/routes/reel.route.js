@@ -6,7 +6,7 @@ const reelRouter = Router();
 
 reelRouter.post('/upload',authMiddleware, upload.single("media") , uploadReel)
 reelRouter.get('/getAll',authMiddleware , getAllReel)
-reelRouter.get('/likes/:reelId',authMiddleware , likes)
+reelRouter.post('/likes/:reelId',authMiddleware , likes)
 reelRouter.post('/comment',authMiddleware , comments)
 
 export default reelRouter;

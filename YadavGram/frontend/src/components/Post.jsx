@@ -39,6 +39,8 @@ const Post = ({ postData }) => {
 
     }
   }
+
+  
   const handleComment = async () => {
     console.log("button clicked")
     console.log(message);
@@ -180,9 +182,7 @@ const Post = ({ postData }) => {
 
 
           {/* Save feature  */}
-          <div>
-
-          </div>
+         
         </div>
 
 

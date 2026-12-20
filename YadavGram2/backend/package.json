@@ -1,0 +1,33 @@
+{
+  "name": "backend",
+  "version": "1.0.0",
+  "description": "A New Social media plateform YadavGram",
+  "keywords": [
+    "Tarun",
+    "Yadav",
+    "Full",
+    "stack",
+    "project"
+  ],
+  "license": "ISC",
+  "author": "Tarun Yadav",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "dev": "nodemon /server.js"
+  },
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "bcryptjs": "^3.0.3",
+    "cookie-parser": "^1.4.7",
+    "cookieparser": "^0.1.0",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.13.4"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}

@@ -12,7 +12,7 @@ import Profile from './pages/Profile'
 import EditProfile from './pages/EditProfile'
 import Upload from './pages/Upload'
 import GetAllPost from './hooks/GetAllPost'
-import Reel from './components/Reel'
+import Reel from './pages/Reel'
 import GetAllReel from './hooks/GetAllReel'
 export const serverUrl = 'http://localhost:8000'
 const App = () => {

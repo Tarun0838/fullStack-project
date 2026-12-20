@@ -32,7 +32,7 @@ const Login = () => {
 
         console.log("LOGIN RESPONSE:", res.data);
         dispatch(setUserData(res.data.data))
-        toast.success(` User LoggedIn Successfully!`)
+        toast.success(` User Logged In Successfully!`)
       // console.log(res.data);
         // yah se dispatch ke through setuserdata function se userData mai data ajyaega current user ka
       setLoader(false)

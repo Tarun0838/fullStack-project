@@ -114,7 +114,7 @@ const ForgotPassword = () => {
 
                     {/* email input fields  */}
 
-                    <div className='flex flex-col gap-1 '>
+                    <div className='flex flex-col gap-3 '>
                         <label className='auth-input-label forgot-email-inp ' >Email </label>
 
                         <div className='relative -translate-y-2'>

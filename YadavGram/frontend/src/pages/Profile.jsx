@@ -20,6 +20,7 @@ const Profile = () => {
   const dispatch = useDispatch();
   const { profileData, userData } = useSelector(state => state.user)
   const { postData } = useSelector(state => state.post);
+  const { reelData } = useSelector(state => state.reel)
 
   const [uploadType, setUploadType] = useState("post")
   // console.log("profile data", profileData)
@@ -34,6 +35,14 @@ const Profile = () => {
       const result = await axios.get(`${serverUrl}/api/user/getProfile/${username}`, { withCredentials: true });
       // console.log(result.data);
       dispatch(setProfileData(result.data));
+      console.log("PROFILE API DATA:", result.data);
+
+      console.log("PROFILE POSTS:", result.data.posts);
+
+      console.log("PROFILE REELS:", result.data.reels);
+
+      // dispatch(setProfileData(result.data));
+
 
 
     } catch (error) {
@@ -181,54 +190,50 @@ const Profile = () => {
           {/* post  */}
 
           {
-            uploadType === "post"  && 
-            <div className="grid grid-cols-3 gap-2 mt-2 p-2">
-              {
-                postData
-                  .filter(post => post.author?._id === profileData?._id &&  post?.mediaType === "image")
-                  .map((post) => (
-                    <div
-                      key={post._id}
-                      className="aspect-square overflow-hidden cursor-pointer"
-                    >
-                      <img
-                        src={post?.media}
-                        alt="post"
-                        className="w-full h-full object-cover rounded-2xl"
-                      />
-                    </div>
-                  ))
-              }
-            </div>
+            uploadType === "post" && (
+              <div className="grid grid-cols-3 gap-2 mt-2 p-2">
+
+                {profileData?.posts?.map((post) => (
+                  <div
+                    key={post._id}
+                    className="aspect-square overflow-hidden cursor-pointer"
+                  >
+                    <img
+                      src={post.media}
+                      alt="post"
+                      className="w-full h-full object-cover rounded-2xl"
+                    />
+                  </div>
+                ))}
+
+              </div>
+            )
           }
 
 
           {/* Reel  */}
 
           {
-            uploadType === "Reel"  &&
-            <div className="grid grid-cols-3 gap-2 mt-2 p-2">
-              {
-                postData
-                  .filter(post => post.author?._id === profileData?._id && post?.mediaType === "video")
-                  .map((post) => (
-                    <div className='w-[90%] aspect-square  overflow-hidden rounded-3xl bg-slate-800 flex items-center justify-center'>
-                      <video
-                        className='w-full h-full object-contain'
-                        src={post?.media}
-                        controls
-                      />
-                    </div>
-                  ))
-              }
-            </div>
+            uploadType === "Reel" && (
+              <div className="grid grid-cols-3 gap-2 mt-2 p-2">
 
+                {profileData?.reels?.map((reel) => (
+                  <div
+                    key={reel._id}
+                    className="w-[90%] aspect-square overflow-hidden rounded-3xl bg-slate-800"
+                  >
+                    <video
+                      className="w-full h-full object-cover"
+                      src={reel.media}
+                      controls
+                    />
+                  </div>
+                ))}
 
-
-
-
-
+              </div>
+            )
           }
+
         </div>
       </div>
 

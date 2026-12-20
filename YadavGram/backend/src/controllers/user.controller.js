@@ -8,7 +8,7 @@ export const currentUser = async (req, res) => {
         // loggedIn usr ki user id lo
         const userId = req.userId;
         // ab user find karo
-        const loggedInUser = await User.findById(userId).populate("posts").populate("following");
+        const loggedInUser = await User.findById(userId).populate("posts reels").populate("following");
         if (!loggedInUser) {
             return res.status(400).json({ message: "user Not Found" });
 
@@ -104,7 +104,7 @@ export const getProfile = async (req, res) => {
 
         }
 
-        const user = await User.findOne({username}).select("-password").populate("posts");
+        const user = await User.findOne({username}).select("-password").populate("posts reels");
         
         if(!user){
             return res.status(400).json({message: "user not found!"})

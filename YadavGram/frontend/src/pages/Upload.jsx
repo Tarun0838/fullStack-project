@@ -123,7 +123,7 @@ const Upload = () => {
             const result = await axios.post(`${serverUrl}/api/reel/upload`, formData, { withCredentials: true })
 
             console.log(result)
-            toast.success(` Story Uploaded Successfully!`)
+            toast.success(` Reel Uploaded Successfully!`)
             setloading(false)
              dispatch(setReelData([...reelData , result.data]))
             navigate('/')
@@ -255,7 +255,7 @@ const Upload = () => {
 
                         {/* Caption */}
                         {
-                            uploadType != "Story" &&
+                            uploadType != "story" &&
                             <div className='w-full'>
                                 <input
                                     className='w-full h-10 border-b-2 border-gray-100 outline-none text-gray-100 text-2xl py-3'
