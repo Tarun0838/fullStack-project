@@ -17,7 +17,7 @@ const GetCurrentUser = () => {
 
                 dispatch(setUserData(res.data.loggedInUser));
 
-                const followingIds = res.data.following.map(
+                const followingIds = res.data.loggedInUser.following.map(
                     (user) => user._id
                 );
                 dispatch(setFollowing(followingIds));
