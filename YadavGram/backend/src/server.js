@@ -11,7 +11,7 @@ import storyRouter from './routes/story.route.js';
 
 // configuring the dotenv file 
 dotenv.config({
-   path: "./.env"
+    path: "./.env"
 });
 
 
@@ -23,8 +23,9 @@ const port = process.env.PORT || 8000;
 app.use(express.json());
 app.use(cookieParser());
 app.use(cors({
-    origin:[ "http://localhost:5173",
-    "http://192.168.1.5:5173"],
+    origin: ["http://localhost:5173",
+        "https://yadavgram.onrender.com"
+    ],
     credentials: true
 }))
 
@@ -37,12 +38,12 @@ app.use('/api/reel', reelRouter)
 app.use('/api/story', storyRouter)
 
 
-app.get('/', (req, res)=> {
+app.get('/', (req, res) => {
     res.send('Welcome to Home Page');
 })
 
 
-app.listen(port ,"0.0.0.0", ()=> {
+app.listen(port, "0.0.0.0", () => {
     connectDb();
     console.log(`server is running on http://localhost:${port}`)
 })
