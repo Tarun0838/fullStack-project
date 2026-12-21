@@ -1,31 +1,31 @@
-import nodemailer from 'nodemailer'
-import dotenv from 'dotenv'
+
+import { Resend } from 'resend';
+import dotenv from 'dotenv';
 
 dotenv.config();
 
+const resend = new Resend(process.env.RESEND_API_KEY);
 
-
-const transporter = nodemailer.createTransport({
-
-    
-  host: "smtp.gmail.com",
-  port: 465,
-  secure: true, // use STARTTLS (upgrade connection to TLS after connecting)
-  auth: {
-    user: process.env.EMAIL,
-    pass: process.env.EMAIL_PASSWORD,
-  },
-});
-
-
-const sendMail = async (to , otp) => {
-    await transporter.sendMail({
-        from: `${process.env.EMAIL}`,
-        to: to,
+const sendMail = async (to, otp) => {
+    const { data, error } = await resend.emails.send({
+        from: process.env.EMAIL_FROM,
+        to: [to],
         subject: "Reset Your Password",
-        html: `<p> Your  otp for password Reset is <b> ${otp}</b>. It expires in 5 minutes. `
-})
+        html: `
+            <div>
+                <h2>YadavGram Password Reset</h2>
+                <p>Your OTP for password reset is:</p>
+                <h1>${otp}</h1>
+                <p>It expires in 5 minutes.</p>
+            </div>
+        `
+    });
 
-}
+    if (error) {
+        throw new Error(error.message);
+    }
+
+    return data;
+};
 
 export default sendMail;
