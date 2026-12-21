@@ -15,9 +15,14 @@ const GetCurrentUser = () => {
                 )
 
 
-                dispatch(setUserData(res.data.loggedInUser));
+                const loggedInUser = res.data?.loggedInUser;
+                if (!loggedInUser || !Array.isArray(loggedInUser.following)) {
+                    throw new Error('Current-user API returned an invalid response');
+                }
 
-                const followingIds = res.data.loggedInUser.following.map(
+                dispatch(setUserData(loggedInUser));
+
+                const followingIds = loggedInUser.following.map(
                     (user) => user._id
                 );
                 dispatch(setFollowing(followingIds));

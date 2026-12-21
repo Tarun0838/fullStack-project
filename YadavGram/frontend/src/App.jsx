@@ -14,7 +14,9 @@ import Upload from './pages/Upload'
 import GetAllPost from './hooks/GetAllPost'
 import Reel from './pages/Reel'
 import GetAllReel from './hooks/GetAllReel'
-export const serverUrl = ""
+export const serverUrl = import.meta.env.DEV
+    ? import.meta.env.VITE_SERVER_URL
+    : "";
 const App = () => {
 
   // these are the custom hooks 

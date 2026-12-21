@@ -91,14 +91,14 @@ const Post = ({ postData }) => {
         <div className=' flex  items-center justify-center gap-2 p-2 text-md text-slate-900'>
 
           {/* dp section  */}
-          <div className=' w-12 h-12 md:w-12 md:h-12 rounded-full border-2 border-slate-800 cursor-pointer overflow-hidden '>
+          <div className='w-10 h-10 lg:w-12 lg:h-12 md:w-12 md:h-12 rounded-full border-2 border-slate-800 cursor-pointer overflow-hidden '>
             <img
               className='w-full object-cover '
               src={postData.author?.profileImage || dp}
               alt="profile picture" />
           </div>
 
-          <div>
+          <div className='text-sm lg:text-xl'>
             {postData?.author.username}
           </div>
 
@@ -107,14 +107,14 @@ const Post = ({ postData }) => {
 
 
         {/* follow button */}
-        <div className='w-18 md:w-24 flex items-center justify-center gap-3 '>
+        <div className='w-20 md:w-24 flex items-center justify-center gap-3 '>
          {
-          postData?.author?._id !== userData?._id && <FollowBtn targetUserId={postData?.author?._id} tailwind={'w-full cursor-pointer bg-indigo-700 py-2 px-4 text-md rounded-full '} />
+          postData?.author?._id !== userData?._id && <FollowBtn targetUserId={postData?.author?._id} tailwind={'w-full cursor-pointer bg-indigo-700 py-1 px-2 lg:py-2 lg:px-4 text-sm lg:text-md rounded-full '} />
           }
 
           <div
             className=' flex items-center justify-center  font-bold cursor-pointer'>
-            <Ellipsis  className='text-2xl  text-slate-900 font-bold' />
+            <Ellipsis  className='text-sm lg:text-2xl  text-slate-900 font-bold' />
           </div>
         </div>
 
@@ -124,7 +124,7 @@ const Post = ({ postData }) => {
 
       {
         postData?.mediaType === "image" &&
-        <div className='w-[90%] aspect-square  overflow-hidden rounded-3xl bg-slate-800 flex items-center justify-center'>
+        <div className='w-full lg:w-[90%]   lg:aspect-square aspect-auto  overflow-hidden rounded-3xl bg-slate-800 flex items-center justify-center'>
           <img
             className='w-full h-full  object-cover'
             src={postData?.media} alt="post" />
@@ -134,7 +134,7 @@ const Post = ({ postData }) => {
       {/* Video */}
       {
         postData?.mediaType === "video" && (
-          <div className='w-[90%] aspect-square  overflow-hidden rounded-3xl bg-slate-800 flex items-center justify-center'>
+          <div className='md:w-[90%] w-full md:aspect-square aspect-auto overflow-hidden rounded-xl lg:rounded-3xl bg-slate-800 flex items-center justify-center'>
             <video
               className='w-full h-full object-cover'
               src={postData?.media}
@@ -154,7 +154,7 @@ const Post = ({ postData }) => {
 
           <button
             onClick={handlelike}
-            className='w-full cursor-pointer  py-2 px-4 text-2xl rounded-full flex items-center justify-center gap-2 '
+            className='w-full cursor-pointer  py-2 px-4 lg:text-2xl  rounded-full flex items-center justify-center gap-2 '
 
 
           >
@@ -176,7 +176,7 @@ const Post = ({ postData }) => {
             className='w-full text-center cursor-pointer  py-2 px-4 text-2xl rounded-full flex items-center justify-center gap-2 '
 
           >
-            <MessageCircle className='text-slate-900 text-2xl font-bold' />
+            <MessageCircle className='text-slate-900 lg:text-2xl font-bold' />
             <div className='text-md text-slate-900 md:text-2xl '> {postData?.comment.length} </div>
           </button>
 
@@ -202,7 +202,7 @@ const Post = ({ postData }) => {
           <div className=' flex  items-center justify-center gap-2 p-2 text-md text-slate-900'>
 
             {/* dp section  */}
-            <div className=' w-10 h-10 md:w-10 md:h-10 rounded-full border-2 border-slate-800 cursor-pointer overflow-hidden '>
+            <div className=' w-8 h-8 md:w-8 md:h-8 rounded-full border-2 border-slate-800 cursor-pointer overflow-hidden '>
               <img
                 className='w-full object-cover '
                 src={postData.author?.profileImage || dp}
@@ -234,7 +234,7 @@ const Post = ({ postData }) => {
             <SendHorizontal
 
               size={32}
-              className='text-slate-900 text-2xl font-bold absolute right-6' />
+              className='text-slate-900 lg:text-2xl lg:font-bold absolute right-6' />
           </button>
         </div>
 
@@ -245,31 +245,31 @@ const Post = ({ postData }) => {
       {
         showComment && <div className='w-full flex-col items-center justify-center gap-3 '>
           {postData.comment.map((post, index) => (
-            <div key={index} className='flex items-center justify-center gap-2'>
+            <div key={index} className='flex items-center   gap-2'>
               {/* dp and username  */}
-              <div className=' flex  items-center justify-center gap-2 p-2 text-md text-slate-900'>
+              <div className=' flex  items-center justify-center gap-2 p-2 lg:text-md text-slate-900'>
 
                 {/* dp section  */}
-                <div className=' w-10 h-10 md:w-10 md:h-10 rounded-full border-2 border-slate-800 cursor-pointer overflow-hidden '>
+                <div className=' w-7 h-7 md:w-10 md:h-10 rounded-full border-2 border-slate-800 cursor-pointer overflow-hidden '>
                   <img
                     className='w-full object-cover '
                     src={post.author?.profileImage || dp}
                     alt="profile picture" />
                 </div>
 
-                <div>
+                <div className='text-sm md:text-xl' >
                   {post.author?.username}
                 </div>
 
 
               </div>
 
-              <div className='text-slate-900 font-semibold text-2xl'> {post.message} </div>
+              <div className='text-slate-900 font-semibold text-sm lg:text-2xl'> {post.message} </div>
 
               <div
                 onClick={deleteComment}
                 className=' flex items-center justify-center cursor-pointer'>
-                <Ellipsis className='text-2xl absolute right-20 text-slate-900 font-semibold' />
+                <Ellipsis className='text-xl lg:text-2xl absolute right-20 text-slate-900 font-semibold' />
               </div>
             </div>
           ))}

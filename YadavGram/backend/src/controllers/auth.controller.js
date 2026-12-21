@@ -3,6 +3,11 @@ import { User } from "../models/user.model.js";
 import bcrypt from 'bcryptjs';
 import sendMail from "../config/mail.js";
 
+const authCookieOptions = {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: process.env.NODE_ENV === "production" ? "none" : "lax"
+};
 
 
 
@@ -44,10 +49,8 @@ export const signup = async (req , res ) => {
 
         // step 7 token ko cookies mai store karo
         res.cookie('jwtToken', token , {
+            ...authCookieOptions,
             maxAge: 1000*60*60*24*7,
-            httpOnly: true,
-            secure: true,
-            sameSite: "none"
         })
         
         // send res 
@@ -95,10 +98,8 @@ export const login = async (req , res) => {
 
         // store in cookie
          res.cookie('jwtToken', token , {
+            ...authCookieOptions,
             maxAge: 1000*60*60*24*7,
-            httpOnly: true,
-            secure: true,
-            sameSite: "none"
         })
 
 
@@ -118,7 +119,7 @@ export const login = async (req , res) => {
 export const logout = async (req, res) => {
     try {
         // logout 
-        res.clearCookie('jwtToken');
+        res.clearCookie('jwtToken', authCookieOptions);
         return res.status(200).json({message: "User Logged Out Successfully !"})
     } catch (error) {
         return res.status(500).json({message: "internal server error in Logout!"})

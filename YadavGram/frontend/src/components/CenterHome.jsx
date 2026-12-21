@@ -49,7 +49,7 @@ const CenterHome = () => {
 
       {/* POST SECTION  */}
 
-      <div className='w-full min-h-screen flex flex-col items-center bg-gray-200 rounded-t-4xl gap-8 p-6  pt-15 pb-20 relative'>
+      <div className='w-full min-h-screen flex flex-col items-center bg-gray-200 rounded-t-4xl gap-4 lg:gap-8 lg:p-4  lg:pt-15 pb-20 relative'>
 
 
           {/* navbar component  */}

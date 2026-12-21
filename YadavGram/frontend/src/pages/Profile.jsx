@@ -73,7 +73,7 @@ const Profile = () => {
 
 
   return (
-    <div className='w-full min-h-screen bg-slate-900 p-4 '>
+    <div className='w-full min-h-screen bg-slate-900 lg:p-4 '>
 
       {/* Header div (back btn username and logout feature) */}
       <div className='text-gray-100 flex items-center justify-between p-4'>
@@ -81,16 +81,16 @@ const Profile = () => {
           onClick={() => { navigate('/') }}
           className='cursor-pointer'
         >
-          <ArrowLeft className='w-10 h-10' />
+          <ArrowLeft className='md:w-10 md:h-10' />
         </div>
         <div>
-          <h3 className='text-2xl' > {profileData?.username} </h3>
+          <h3 className='text-sm md:text-2xl' > {profileData?.username} </h3>
         </div>
 
         {/* logout button */}
         <div>
           <button
-            className='cursor-pointer bg-indigo-700 text-2xl py-1.5 px-3.5 rounded-2xl'
+            className='cursor-pointer bg-indigo-700 text-sm lg:text-2xl py-1.5 px-2.5 lg:px-3.5 rounded-2xl'
             onClick={handleLogout}
           >Logout
           </button>
@@ -99,9 +99,9 @@ const Profile = () => {
       </div>
 
       {/* profile section  */}
-      <div className='h-38 w-full flex items-start justify-center gap-7 md:gap-12 pt-6 px-6 '>
+      <div className='lg:h-38 w-full flex items-start justify-center gap-7 md:gap-12 pt-6 px-6 '>
         {/* dp section  */}
-        <div className=' w-12 h-12 md:w-38 md:h-38 rounded-full border-2 border-slate-800 cursor-pointer overflow-hidden '>
+        <div className=' w-10 h-10 md:w-38 md:h-38 rounded-full border-2 border-slate-800 cursor-pointer overflow-hidden '>
           <img
             className='w-full object-cover '
             src={profileData?.profileImage || dp}
@@ -110,9 +110,9 @@ const Profile = () => {
 
         {/* name , bio , profession  */}
         <div className=''>
-          <div className='text-gray-100 text-2xl font-semibold'> {profileData?.name} </div>
-          <div className='text-gray-300 text-xl font-md'> {profileData?.profession || "New User"} </div>
-          <div className='text-gray-300 text-xl font-md'> {profileData?.bio} </div>
+          <div className='text-gray-100 md:text-2xl text-xl font-semibold'> {profileData?.name} </div>
+          <div className='text-gray-300 text-sm md:text-xl font-md'> {profileData?.profession || "New User"} </div>
+          <div className='text-gray-300 text-sm md:text-xl font-md'> {profileData?.bio} </div>
         </div>
 
 
@@ -123,25 +123,25 @@ const Profile = () => {
       <div className='w-full h-25 flex items-center justify-center gap-15 md:gap-30 pt-15 px-20 text-white '>
         {/* post  */}
         <div className='flex items-center justify-center gap-3'>
-          <div className='text-2xl md:text-3xl font-semibold'> {profileData?.posts.length} </div>
-          <div className='text-gray-300 text-xl'> <h4>posts</h4> </div>
+          <div className='text-sm  md:text-3xl font-semibold'> {profileData?.posts.length} </div>
+          <div className='text-gray-300 text-sm md:text-xl'> <h4>posts</h4> </div>
         </div>
         {/* follower  */}
         <div className='flex items-center justify-center gap-3'>
-          <div className='text-2xl md:text-3xl font-semibold'> {profileData?.followers.length} </div>
-          <div className='text-gray-300 text-xl'> <h4>followers</h4> </div>
+          <div className='text-sm md:text-3xl font-semibold'> {profileData?.followers.length} </div>
+          <div className='text-gray-300 lg:text-xl text-sm'> <h4>followers</h4> </div>
         </div>
         {/* following  */}
         <div className='flex items-center justify-center gap-3'>
-          <div className='text-2xl md:text-3xl font-semibold'> {profileData?.following.length} </div>
-          <div className='text-gray-300 text-xl'> <h4>following</h4> </div>
+          <div className='lg:text-2xl text-sm md:text-3xl font-semibold'> {profileData?.following.length} </div>
+          <div className='text-gray-300 lg:text-sm '> <h4>following</h4> </div>
         </div>
       </div>
 
       {/* Edit profile button */}
 
       <div
-        className='w-full h-20 flex  items-center justify-center gap-8 mt-6 '
+        className='w-full h-20 flex  items-center justify-center lg:gap-8 gap-3 mt-6 '
       >
         {profileData?._id === userData?._id &&
           <Button btnName={"Edit Profile"} btnRoute={"editprofile"} />}
@@ -151,7 +151,7 @@ const Profile = () => {
         {profileData?._id != userData?._id &&
 
           <>
-            <FollowBtn targetUserId={profileData?._id} tailwind={'min-w-20 cursor-pointer rounded-full px-14 py-3 bg-gray-100 text-slate-900 text-2xl font-semibold'} />
+            <FollowBtn targetUserId={profileData?._id} tailwind={'min-w-20 cursor-pointer rounded-full px-7 lg:px-14 py-1 lg:py-3 bg-gray-100 text-slate-900 text-sm lg:text-2xl font-semibold'} />
             <Button btnName={"Message"} />
           </>
 
@@ -164,10 +164,10 @@ const Profile = () => {
       {/* post section  */}
 
       <div className='w-full min-h-screen  flex items-center justify-center '>
-        <div className='w-full min-h-screen max-w-255 bg-linear-to-b from-gray-400 to-gray-900 mt-4 rounded-t-4xl  gap-8 flex items-center flex-col relative'>
+        <div className='w-full min-h-screen max-w-full md:max-w-350 bg-linear-to-b from-gray-400 to-gray-900 mt-4 rounded-t-3xl lg:rounded-t-4xl  gap-8 flex items-center flex-col relative'>
           {/* header div   */}
 
-          <div className='w-full md:w-[90%] mt-4 max-w-150 h-20 rounded-full bg-gray-300 flex items-center  justify-around gap-10 text-xl md:text-2xl font-semibold'>
+          <div className='w-[70%] md:w-[90%] mt-4 max-w-100 md:max-w-150 h-14 md:h-20 rounded-full bg-gray-300 flex items-center  justify-around  lg:gap-10 text-sm md:text-2xl font-semibold'>
             <div
               className={`w-[25%] h-[70%] flex items-center justify-center cursor-pointer ${uploadType === "post" ? "active-tab" : ""} `}
               onClick={() => setUploadType("post")}
@@ -191,7 +191,7 @@ const Profile = () => {
 
           {
             uploadType === "post" && (
-              <div className="grid grid-cols-3 gap-2 mt-2 p-2">
+              <div className="grid grid-cols-3 gap-2  md:mt-2 p-2">
 
                 {profileData?.posts?.map((post) => (
                   <div

@@ -38,7 +38,7 @@ const Login = () => {
       setLoader(false)
 
     } catch (error) {
-      toast.error(error.response.data.message)
+      toast.error(error.response?.data?.message ?? error.message)
       console.log('error ', error.message)
       setLoader(false)
     }
@@ -57,8 +57,8 @@ const Login = () => {
         <div className='w-full  md:w-1/2 h-full bg-white flex flex-col gap-5 p-2 items-center justify-center flex-start '>
           {/* HEADER PART  */}
           <div className='flex items-center text-black mt-10 gap-3 '>
-            <span className='text-2xl font-semibold text-blue-800  '>Login  to </span>
-            <h1 className='text-4xl font-bold font-sans shadow-4xl shadow-gray-200 '>YadavGram</h1>
+            <span className='text-xl lg:text-2xl font-semibold text-blue-800  '>Login  to </span>
+            <h1 className='text-2xl lg:text-4xl font-bold font-sans shadow-4xl shadow-gray-200 '>YadavGram</h1>
           </div>
 
           {/* INPUT PART  */}

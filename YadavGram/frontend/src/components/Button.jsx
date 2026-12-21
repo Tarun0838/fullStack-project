@@ -16,7 +16,7 @@ const Button = ({ btnName, btnRoute, onClick }) => {
     <div>
       <button
         onClick={handleClick}
-        className='min-w-20 cursor-pointer rounded-full px-14 py-3 bg-gray-100 text-slate-900 text-2xl font-semibold'
+        className='min-w-20 cursor-pointer rounded-full px-6 py-1 lg:px-14 lg:py-3 bg-gray-100 text-slate-900 lg:text-2xl text-xl font-semibold'
       >
         {btnName}
       </button>
