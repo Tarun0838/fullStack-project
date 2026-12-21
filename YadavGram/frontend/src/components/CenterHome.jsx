@@ -9,7 +9,7 @@ const CenterHome = () => {
   const {postData} = useSelector(state => state.post);
   return (
     <div
-      className='w-full lg:w-[50%] bg-slate-900 border border-slate-700 min-h-screen lg:h-screen relative overflow-y-auto text-gray-100 p-4 '
+      className='w-full lg:w-[50%] bg-slate-900 border border-slate-700 min-h-screen lg:h-screen relative overflow-y-auto text-gray-100 lg:p-4 '
     >
       {/* CHOTI SCREEN KE LIYE LOGO AND NOTIFICATION ICON  */}
 

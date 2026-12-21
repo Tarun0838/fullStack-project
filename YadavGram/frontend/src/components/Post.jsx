@@ -85,7 +85,7 @@ const Post = ({ postData }) => {
 
 
   return (
-    <div className='w-full  md:min-h-100 bg-gray-100 shadow-2xl shadow-gray-900  rounded-2xl flex flex-col items-center p-2'>
+    <div className='w-full  md:min-h-100 bg-gray-100 shadow-2xl shadow-gray-900  rounded-2xl flex flex-col items-center p-0.5 lg:p-2'>
 
       {/* dp profile and follow button  */}
       <div className='w-full flex items-center justify-between p-4'>
@@ -140,7 +140,7 @@ const Post = ({ postData }) => {
       {/* Video */}
       {
         postData?.mediaType === "video" && (
-          <div className='md:w-[90%] w-full md:aspect-square aspect-auto overflow-hidden rounded-xl lg:rounded-3xl bg-slate-800 flex items-center justify-center'>
+          <div className='md:w-[90%] w-full md:aspect-square aspect-video overflow-hidden rounded-xl lg:rounded-3xl bg-slate-800 flex items-center justify-center'>
             <video
               className='w-full h-full object-cover'
               src={postData?.media}

@@ -30,7 +30,7 @@ const ReelCard = ({ reels }) => {
 
       if (entry.isIntersecting) {
         video.play().catch((error) => {
-          if (error.name !== "abortError") {
+          if (error.name !== "AbortError") {
             console.error("Video error ", error)
           }
         });
@@ -81,9 +81,9 @@ const ReelCard = ({ reels }) => {
 
 
   return (
-    <div className='h-screen w-full lg:w-130 relative lg:rounded-3xl text-slate-900  bg-gray-200' >
+    <div className='h-full min-h-full w-full lg:w-130 shrink-0 relative lg:rounded-3xl text-slate-900 bg-gray-200'>
 
-      <div className='w-full h-full flex items-center justify-center ' >
+      <div className='w-full h-full flex  items-center justify-center ' >
         <video
           ref={videoRef}
           src={reels?.media}

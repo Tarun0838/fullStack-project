@@ -212,27 +212,25 @@ const Profile = () => {
 
 
           {/* Reel  */}
-
-          {
-            uploadType === "Reel" && (
-              <div className="grid grid-cols-3 gap-2 mt-2 p-2">
-
-                {profileData?.reels?.map((reel) => (
-                  <div
-                    key={reel._id}
-                    className="w-[90%] aspect-square overflow-hidden rounded-3xl bg-slate-800"
-                  >
-                    <video
-                      className="w-full h-full object-cover"
-                      src={reel.media}
-                      controls
-                    />
-                  </div>
-                ))}
-
-              </div>
-            )
-          }
+          {/* Reel section */}
+          {uploadType === "Reel" && (
+            <div className="w-full grid grid-cols-3 gap-2 mt-2 p-2">
+              {profileData?.reels?.map((reel) => (
+                <div
+                  key={reel._id}
+                  className="w-full aspect-9/16 overflow-hidden rounded-xl bg-slate-800"
+                >
+                  <video
+                    className="w-full h-full object-cover"
+                    src={reel.media}
+                    controls
+                    playsInline
+                    preload="metadata"
+                  />
+                </div>
+              ))}
+            </div>
+          )}
 
         </div>
       </div>
