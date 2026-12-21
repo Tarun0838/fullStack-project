@@ -12,7 +12,7 @@ const ReelCard = ({ reels }) => {
 
   const videoRef = useRef(null);
   const { userData } = useSelector(state => state.user)
-  const {reelData} = useSelector(state => state.reel)
+  const { reelData } = useSelector(state => state.reel)
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
@@ -89,8 +89,10 @@ const ReelCard = ({ reels }) => {
           src={reels?.media}
           loop
           controls
+          autoPlay
           playsInline
-          preload="auto"
+          preload="metadata"
+          loading="lazy"
           className="w-full h-full object-cover"
         />
 
@@ -99,9 +101,9 @@ const ReelCard = ({ reels }) => {
         <div className='absolute w-full h-20 bottom-20 ml-3'>
 
           <div className='flex items-center gap-3'>
-            <div 
-            onClick={() => navigate(`/profile/${reels?.author?.username}`)}
-            className=' w-10 h-10 rounded-full border-2 border-slate-800 cursor-pointer overflow-hidden '>
+            <div
+              onClick={() => navigate(`/profile/${reels?.author?.username}`)}
+              className=' w-10 h-10 rounded-full border-2 border-slate-800 cursor-pointer overflow-hidden '>
 
               <img
                 className='w-full object-cover '
@@ -112,8 +114,8 @@ const ReelCard = ({ reels }) => {
             {/* name and username part  */}
             <div className='text-white'>
               <div
-              className='cursor-pointer'
-              onClick={() => navigate(`/profile/${reels?.author?.username}`)}
+                className='cursor-pointer'
+                onClick={() => navigate(`/profile/${reels?.author?.username}`)}
               >
                 <h2
                   className='text-gray-200'
@@ -154,8 +156,8 @@ const ReelCard = ({ reels }) => {
             </button>
           </div>
 
-            {/* Reels comment  */}
-        {/* comment  */}
+          {/* Reels comment  */}
+          {/* comment  */}
 
           <div>
             <div>
@@ -179,7 +181,7 @@ const ReelCard = ({ reels }) => {
 
 
 
-        
+
 
 
 
