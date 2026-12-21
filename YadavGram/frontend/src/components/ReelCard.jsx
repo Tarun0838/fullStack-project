@@ -6,6 +6,7 @@ import axios from 'axios';
 import { serverUrl } from '../App';
 import toast from 'react-hot-toast';
 import { setReelData } from '../redux/reelSlice';
+import { useNavigate } from 'react-router-dom';
 
 const ReelCard = ({ reels }) => {
 
@@ -13,6 +14,7 @@ const ReelCard = ({ reels }) => {
   const { userData } = useSelector(state => state.user)
   const {reelData} = useSelector(state => state.reel)
   const dispatch = useDispatch();
+  const navigate = useNavigate();
 
   useEffect(() => {
     const video = videoRef.current;
@@ -97,7 +99,9 @@ const ReelCard = ({ reels }) => {
         <div className='absolute w-full h-20 bottom-20 ml-3'>
 
           <div className='flex items-center gap-3'>
-            <div className=' w-10 h-10 rounded-full border-2 border-slate-800 cursor-pointer overflow-hidden '>
+            <div 
+            onClick={() => navigate(`/profile/${reels?.author?.username}`)}
+            className=' w-10 h-10 rounded-full border-2 border-slate-800 cursor-pointer overflow-hidden '>
 
               <img
                 className='w-full object-cover '
@@ -107,7 +111,10 @@ const ReelCard = ({ reels }) => {
 
             {/* name and username part  */}
             <div className='text-white'>
-              <div>
+              <div
+              className='cursor-pointer'
+              onClick={() => navigate(`/profile/${reels?.author?.username}`)}
+              >
                 <h2
                   className='text-gray-200'
                 > {reels?.author.username}  </h2>

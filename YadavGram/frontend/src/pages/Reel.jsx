@@ -5,42 +5,41 @@ import { useNavigate } from 'react-router-dom'
 import ReelCard from '../components/ReelCard'
 
 const Reel = () => {
-    const {reelData} = useSelector(state => state.reel)
-    const navigate = useNavigate();
-    console.log("reelData : " , reelData)
+  const { reelData } = useSelector(state => state.reel)
+  const navigate = useNavigate();
+  console.log("reelData : ", reelData)
   return (
     <div className='w-screen  h-screen flex items-center justify-center overflow-hidden bg-linear-to-b from-black to-slate-800 text-gray-100'>
-       
-          {/* header section back button  */}
-            <div
-                className='cursor-pointer w-full h-25 flex items-center gap-6 p-6 fixed left-3 top-4 '
-            >
-                <ArrowLeft
-                    onClick={() => { navigate(`/`) }}
-                    className='w-10 h-10' />
 
-                <div>
-                    <h1 className='text-gray-100 text-3xl font-semibold '> Reels</h1>
-                </div>
-            </div>
+      {/* Header section - Back button */}
+      <div className='fixed top-2 left-2 lg:top-4 lg:left-4 z-9999 flex items-center gap-2 lg:gap-4 p-2 text-white'>
+        <ArrowLeft
+          onClick={() => navigate('/')}
+          className='w-4 h-4 lg:w-8 lg:h-8 cursor-pointer'
+        />
 
-        {/* Reel card component  */}
+        <h1 className='text-sm lg:text-2xl font-semibold'>
+          Reels
+        </h1>
+      </div>
 
-       <div className='h-screen w-full lg:w-130 lg:rounded-4xl relative overflow-y-scroll flex flex-col items-center justify-center lg:border-2 border-gray-500 snap-y snap-mandatory scrollbar-none'>
-         
+      {/* Reel card component  */}
 
-         {/* rendering the reels from reelData to ui */}
+      <div className='h-screen w-full lg:w-130 lg:rounded-4xl relative overflow-y-scroll flex flex-col items-center justify-center lg:border-2 border-gray-500 snap-y snap-mandatory scrollbar-none'>
 
-         {
-          reelData.map((reels , index) => (
+
+        {/* rendering the reels from reelData to ui */}
+
+        {
+          reelData.map((reels, index) => (
             <div key={reels._id} className='w-full h-screen snap-start '>
-              <ReelCard reels = {reels }  />
+              <ReelCard reels={reels} />
             </div>
           ))
-         }
+        }
 
 
-       </div>
+      </div>
 
     </div>
   )

@@ -7,10 +7,12 @@ import toast from 'react-hot-toast';
 import { useDispatch, useSelector } from 'react-redux';
 import { setPostData } from '../redux/postSlice';
 import FollowBtn from './FollowBtn';
+import { useNavigate } from 'react-router-dom';
 
 const Post = ({ postData }) => {
 
   const dispatch = useDispatch();
+  const navigate = useNavigate();
   const { postData: allPost } = useSelector(state => state.post)
   const { userData } = useSelector(state => state.user)
   const [showComment, setshowComment] = useState(false)
@@ -91,14 +93,18 @@ const Post = ({ postData }) => {
         <div className=' flex  items-center justify-center gap-2 p-2 text-md text-slate-900'>
 
           {/* dp section  */}
-          <div className='w-10 h-10 lg:w-12 lg:h-12 md:w-12 md:h-12 rounded-full border-2 border-slate-800 cursor-pointer overflow-hidden '>
+          <div 
+          onClick={() => navigate(`/profile/${postData?.author?.username}`)}
+          className='w-10 h-10 lg:w-12 lg:h-12 md:w-12 md:h-12 rounded-full border-2 border-slate-800 cursor-pointer overflow-hidden '>
             <img
               className='w-full object-cover '
               src={postData.author?.profileImage || dp}
               alt="profile picture" />
           </div>
 
-          <div className='text-sm lg:text-xl'>
+          <div 
+          onClick={() => navigate(`/profile/${postData?.author?.username}`)}
+          className='text-sm lg:text-xl cursor-pointer'>
             {postData?.author.username}
           </div>
 
